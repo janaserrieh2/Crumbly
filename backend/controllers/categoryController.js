@@ -1,10 +1,17 @@
 const categoryModel = require("../models/categoryModel");
 
+// Validate ID
+const isValidId = (id) => {
+    return Number.isInteger(Number(id)) && Number(id) > 0;
+};
+
 // Get all categories
 const getAllCategories = (req, res) => {
     categoryModel.getAllCategories((err, results) => {
         if (err) {
-            return res.status(500).json({ message: "Error fetching categories" });
+            return res.status(500).json({
+                message: "Error fetching categories"
+            });
         }
 
         res.status(200).json(results);
@@ -15,13 +22,23 @@ const getAllCategories = (req, res) => {
 const getCategoryById = (req, res) => {
     const { id } = req.params;
 
+    if (!isValidId(id)) {
+        return res.status(400).json({
+            message: "Invalid category ID"
+        });
+    }
+
     categoryModel.getCategoryById(id, (err, results) => {
         if (err) {
-            return res.status(500).json({ message: "Error fetching category" });
+            return res.status(500).json({
+                message: "Error fetching category"
+            });
         }
 
         if (results.length === 0) {
-            return res.status(404).json({ message: "Category not found" });
+            return res.status(404).json({
+                message: "Category not found"
+            });
         }
 
         res.status(200).json(results[0]);
@@ -32,24 +49,36 @@ const getCategoryById = (req, res) => {
 const createCategory = (req, res) => {
     const { name, description } = req.body;
 
-    if (!name || !name.trim()) {
-        return res.status(400).json({ message: "Category name is required" });
+    if (!name || typeof name !== "string" || !name.trim()) {
+        return res.status(400).json({
+            message: "Category name is required"
+        });
     }
 
-    categoryModel.createCategory(name.trim(), description || null, (err, result) => {
-        if (err) {
-            if (err.code === "ER_DUP_ENTRY") {
-                return res.status(409).json({ message: "Category already exists" });
+    categoryModel.createCategory(
+        name.trim(),
+        typeof description === "string" && description.trim()
+            ? description.trim()
+            : null,
+        (err, result) => {
+            if (err) {
+                if (err.code === "ER_DUP_ENTRY") {
+                    return res.status(409).json({
+                        message: "Category already exists"
+                    });
+                }
+
+                return res.status(500).json({
+                    message: "Error creating category"
+                });
             }
 
-            return res.status(500).json({ message: "Error creating category" });
+            res.status(201).json({
+                message: "Category created successfully",
+                id: result.insertId
+            });
         }
-
-        res.status(201).json({
-            message: "Category created successfully",
-            id: result.insertId
-        });
-    });
+    );
 };
 
 // Update category
@@ -57,30 +86,59 @@ const updateCategory = (req, res) => {
     const { id } = req.params;
     const { name, description } = req.body;
 
-    if (!name || !name.trim()) {
-        return res.status(400).json({ message: "Category name is required" });
+    if (!isValidId(id)) {
+        return res.status(400).json({
+            message: "Invalid category ID"
+        });
     }
 
-    categoryModel.updateCategory(id, name.trim(), description || null, (err, result) => {
-        if (err) {
-            if (err.code === "ER_DUP_ENTRY") {
-                return res.status(409).json({ message: "Category name already exists" });
+    if (!name || typeof name !== "string" || !name.trim()) {
+        return res.status(400).json({
+            message: "Category name is required"
+        });
+    }
+
+    categoryModel.updateCategory(
+        id,
+        name.trim(),
+        typeof description === "string" && description.trim()
+            ? description.trim()
+            : null,
+        (err, result) => {
+            if (err) {
+                if (err.code === "ER_DUP_ENTRY") {
+                    return res.status(409).json({
+                        message: "Category name already exists"
+                    });
+                }
+
+                return res.status(500).json({
+                    message: "Error updating category"
+                });
             }
 
-            return res.status(500).json({ message: "Error updating category" });
-        }
+            if (result.affectedRows === 0) {
+                return res.status(404).json({
+                    message: "Category not found"
+                });
+            }
 
-        if (result.affectedRows === 0) {
-            return res.status(404).json({ message: "Category not found" });
+            res.status(200).json({
+                message: "Category updated successfully"
+            });
         }
-
-        res.status(200).json({ message: "Category updated successfully" });
-    });
+    );
 };
 
 // Delete category
 const deleteCategory = (req, res) => {
     const { id } = req.params;
+
+    if (!isValidId(id)) {
+        return res.status(400).json({
+            message: "Invalid category ID"
+        });
+    }
 
     categoryModel.deleteCategory(id, (err, result) => {
         if (err) {
@@ -90,14 +148,20 @@ const deleteCategory = (req, res) => {
                 });
             }
 
-            return res.status(500).json({ message: "Error deleting category" });
+            return res.status(500).json({
+                message: "Error deleting category"
+            });
         }
 
         if (result.affectedRows === 0) {
-            return res.status(404).json({ message: "Category not found" });
+            return res.status(404).json({
+                message: "Category not found"
+            });
         }
 
-        res.status(200).json({ message: "Category deleted successfully" });
+        res.status(200).json({
+            message: "Category deleted successfully"
+        });
     });
 };
 
