@@ -8,7 +8,12 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Test route
+// Routes
+const categoryRoutes = require("./routes/categoryRoutes");
+
+app.use("/api/categories", categoryRoutes);
+
+// Home route
 app.get("/", (req, res) => {
     res.send("Crumbly API is running!");
 });
