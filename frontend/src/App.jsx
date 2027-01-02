@@ -7,6 +7,7 @@ import Products from './pages/Products';
 import ProductDetails from './pages/ProductDetails';
 import Cart from './pages/Cart';
 import Signup from './pages/Signup';
+import Login from './pages/Login';
 
 function Placeholder({ title }) {
   return (
@@ -32,7 +33,7 @@ function App() {
             <Route path="/cart" element={<Cart />} />
             <Route path="/signup" element={<Signup />} />
             <Route path="/about" element={<Placeholder title="Our Story - Coming Soon" />} />
-            <Route path="/login" element={<Placeholder title="Sign In - Coming Soon" />} />
+            <Route path="/login" element={<Login />} />
           </Routes>
         </div>
 
