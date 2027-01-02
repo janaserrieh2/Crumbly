@@ -1,14 +1,13 @@
-import { Link } from 'react-router-dom'
-import { ShoppingBag, Menu, X } from 'lucide-react'
-import { useState } from 'react'
+import { Link } from 'react-router-dom';
+import { ShoppingBag, Menu, X } from 'lucide-react';
+import { useState } from 'react';
 
 function Navbar() {
-    const [menuOpen, setMenuOpen] = useState(false)
+    const [menuOpen, setMenuOpen] = useState(false);
 
     return (
         <header className="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b border-pink/60">
             <nav className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-
                 <Link to="/" className="font-heading text-3xl font-bold text-chocolate">
                     crumbly<span className="text-caramel">.</span>
                 </Link>
@@ -52,7 +51,7 @@ function Navbar() {
                 </div>
             )}
         </header>
-    )
+    );
 }
 
 export default Navbar;

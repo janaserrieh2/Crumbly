@@ -1,15 +1,13 @@
-import { useState } from 'react'
-import { Mail, Heart } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { useState } from 'react';
+import { Mail, Heart } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 function Footer() {
-    const [showMessage, setShowMessage] = useState(false)
+    const [showMessage, setShowMessage] = useState(false);
 
     return (
         <footer className="bg-chocolate text-cream mt-20">
-
             <div className="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-3 gap-12">
-
                 {/* Brand */}
                 <div>
                     <h2 className="font-heading text-4xl font-bold mb-5">
@@ -50,7 +48,6 @@ function Footer() {
                     </p>
 
                     <div className="flex items-center gap-4">
-
                         {/* Instagram */}
                         <a
                             href="https://www.instagram.com/"
@@ -93,7 +90,6 @@ function Footer() {
                         >
                             <Mail size={20} />
                         </button>
-
                     </div>
 
                     {/* Email Message */}
@@ -110,13 +106,11 @@ function Footer() {
                         Sweet moments are better shared.
                     </p>
                 </div>
-
             </div>
 
             {/* Bottom Bar */}
             <div className="border-t border-white/15">
                 <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-cream/60">
-
                     <p>
                         &copy; {new Date().getFullYear()} Crumbly. All rights reserved.
                     </p>
@@ -124,12 +118,10 @@ function Footer() {
                     <p className="flex items-center gap-1">
                         Crafted with <Heart size={12} className="text-caramel" /> for sweet moments.
                     </p>
-
                 </div>
             </div>
-
         </footer>
-    )
+    );
 }
 
 export default Footer;

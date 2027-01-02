@@ -1,12 +1,11 @@
-import { Link } from 'react-router-dom'
-import { ArrowRight, Heart, CakeSlice, Gift } from 'lucide-react'
+import { Link } from 'react-router-dom';
+import { ArrowRight, Heart, CakeSlice, Gift } from 'lucide-react';
 
 function Home() {
     return (
         <main>
             {/* Hero Section */}
             <section className="max-w-7xl mx-auto px-6 py-12 md:py-20 grid md:grid-cols-2 gap-12 items-center">
-
                 <div>
                     <span className="inline-block bg-pink text-chocolate px-4 py-2 rounded-full text-xs font-semibold tracking-wider mb-6">
                         MADE WITH LOVE, BAKED WITH JOY
@@ -45,7 +44,9 @@ function Home() {
                             <p className="font-heading text-3xl text-chocolate">100%</p>
                             <p className="text-xs text-muted mt-1">Made with love</p>
                         </div>
+
                         <div className="w-px h-10 bg-pink-dark" />
+
                         <div>
                             <p className="font-heading text-3xl text-chocolate">Fresh</p>
                             <p className="text-xs text-muted mt-1">Every single day</p>
@@ -67,6 +68,7 @@ function Home() {
                             <Heart size={17} className="text-caramel" />
                             <span className="text-xs font-semibold text-chocolate">A SWEET REMINDER</span>
                         </div>
+
                         <p className="font-heading text-lg text-chocolate">
                             Every moment deserves a little sweetness.
                         </p>
@@ -77,28 +79,30 @@ function Home() {
             {/* Categories Section */}
             <section className="bg-white py-20 mt-16">
                 <div className="max-w-7xl mx-auto px-6">
-
                     <div className="text-center mb-12">
                         <span className="text-caramel text-xs font-bold tracking-[0.2em]">
                             SOMETHING FOR EVERY OCCASION
                         </span>
+
                         <h2 className="font-heading text-4xl md:text-5xl text-chocolate mt-3">
                             Find your sweet moment
                         </h2>
+
                         <p className="text-muted mt-4">
                             A little something to make your day extra special.
                         </p>
                     </div>
 
                     <div className="grid md:grid-cols-3 gap-7">
-
                         <div className="bg-cream rounded-3xl p-8 text-center hover:-translate-y-2 transition duration-300">
                             <div className="w-16 h-16 bg-pink rounded-full flex items-center justify-center mx-auto mb-5">
                                 <CakeSlice size={28} className="text-chocolate" />
                             </div>
+
                             <h3 className="font-heading text-2xl text-chocolate mb-3">
                                 Celebration Cakes
                             </h3>
+
                             <p className="text-muted text-sm leading-7">
                                 Beautiful cakes made for birthdays and unforgettable celebrations.
                             </p>
@@ -108,9 +112,11 @@ function Home() {
                             <div className="w-16 h-16 bg-pink rounded-full flex items-center justify-center mx-auto mb-5">
                                 <Gift size={28} className="text-chocolate" />
                             </div>
+
                             <h3 className="font-heading text-2xl text-chocolate mb-3">
                                 Custom Creations
                             </h3>
+
                             <p className="text-muted text-sm leading-7">
                                 Choose your favorite flavors and create something uniquely yours.
                             </p>
@@ -120,14 +126,15 @@ function Home() {
                             <div className="w-16 h-16 bg-pink rounded-full flex items-center justify-center mx-auto mb-5">
                                 <Heart size={28} className="text-chocolate" />
                             </div>
+
                             <h3 className="font-heading text-2xl text-chocolate mb-3">
                                 Sweet Treats
                             </h3>
+
                             <p className="text-muted text-sm leading-7">
                                 Little desserts and treats to brighten up your everyday moments.
                             </p>
                         </div>
-
                     </div>
 
                     <div className="text-center mt-12">
@@ -138,7 +145,6 @@ function Home() {
                             Discover all our products <ArrowRight size={18} />
                         </Link>
                     </div>
-
                 </div>
             </section>
 
@@ -167,7 +173,7 @@ function Home() {
                 </div>
             </section>
         </main>
-    )
+    );
 }
 
 export default Home;
