@@ -23,6 +23,10 @@ function Navbar() {
                         Sign In
                     </Link>
 
+                    <Link to="/signup" className="text-sm font-medium hover:text-caramel transition">
+                        Sign Up
+                    </Link>
+
                     <Link
                         to="/cart"
                         className="bg-chocolate text-white px-5 py-3 rounded-full flex items-center gap-2 text-sm hover:bg-caramel transition"
@@ -47,6 +51,7 @@ function Navbar() {
                     <Link to="/products" onClick={() => setMenuOpen(false)}>Our Cakes</Link>
                     <Link to="/about" onClick={() => setMenuOpen(false)}>Our Story</Link>
                     <Link to="/login" onClick={() => setMenuOpen(false)}>Sign In</Link>
+                    <Link to="/signup" onClick={() => setMenuOpen(false)}>Sign Up</Link>
                     <Link to="/cart" onClick={() => setMenuOpen(false)}>My Cart</Link>
                 </div>
             )}
