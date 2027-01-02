@@ -1,13 +1,20 @@
 {
-  "name": "backend",
+  "name": "crumbly-backend",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Backend API for Crumbly - Smart Custom Cake & Dessert Ordering System",
+  "main": "server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "nodemon server.js"
   },
-  "keywords": [],
+  "keywords": [
+    "crumbly",
+    "cake-ordering",
+    "dessert",
+    "nodejs",
+    "express",
+    "mysql"
+  ],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
