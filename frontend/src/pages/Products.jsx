@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { Search, CakeSlice } from 'lucide-react';
 
@@ -26,9 +27,9 @@ function Products() {
     const availableProducts = products.filter((product) => {
         const matchesSearch =
             product.name.toLowerCase().includes(search.toLowerCase()) ||
-            product.category_name.toLowerCase().includes(search.toLowerCase());
+            (product.category_name || '').toLowerCase().includes(search.toLowerCase());
 
-        return product.is_available === 1 && matchesSearch;
+        return Number(product.is_available) === 1 && matchesSearch;
     });
 
     return (
@@ -118,10 +119,6 @@ function Products() {
                                         }}
                                     />
 
-                                    <CakeSlice
-                                        size={45}
-                                        className="absolute text-caramel"
-                                    />
                                 </div>
 
                                 <div className="p-7">
@@ -142,12 +139,12 @@ function Products() {
                                             ${Number(product.base_price).toFixed(2)}
                                         </span>
 
-                                        <button
+                                        <Link
+                                            to={`/products/${product.id}`}
                                             className="bg-chocolate text-white px-5 py-3 rounded-full text-sm hover:bg-caramel transition"
-                                            onClick={() => alert('Product details coming soon!')}
                                         >
                                             View Details
-                                        </button>
+                                        </Link>
                                     </div>
                                 </div>
                             </div>
